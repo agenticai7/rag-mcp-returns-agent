@@ -1,0 +1,23 @@
+kind: source
+name: orders-db
+type: mysql
+host: mysql
+port: 3306
+database: shop
+user: agent_reader
+password: reader_pass
+---
+kind: tool
+name: get_order_details
+type: mysql-sql
+source: orders-db
+description: Get one order's live details (product, category, final-sale flag, order date, delivery date, status, days since delivery) by order id.
+parameters:
+  - name: order_id
+    type: integer
+    description: The order id, for example 1002.
+statement: |
+  SELECT order_id, customer_name, product_name, category, is_final_sale,
+         order_date, delivery_date, status, amount,
+         DATEDIFF(CURDATE(), delivery_date) AS days_since_delivery
+  FROM orders WHERE order_id = ?;

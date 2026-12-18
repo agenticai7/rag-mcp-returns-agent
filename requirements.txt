@@ -1,0 +1,6 @@
+langchain>=1.0
+langchain-mcp-adapters
+langchain-chroma
+langchain-text-splitters
+langchain-google-genai
+python-dotenv

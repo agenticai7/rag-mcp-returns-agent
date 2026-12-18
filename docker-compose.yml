@@ -1,0 +1,25 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pass
+      MYSQL_DATABASE: shop
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot_pass"]
+      interval: 5s
+      retries: 20
+
+  mcp-toolbox:
+    image: us-central1-docker.pkg.dev/database-toolbox/toolbox/toolbox:1.21.0
+    command: ["--config", "/app/tools.yaml", "--address", "0.0.0.0", "--port", "5000"]
+    ports:
+      - "127.0.0.1:5050:5000"
+    volumes:
+      - ./mcp/tools.yaml:/app/tools.yaml:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
