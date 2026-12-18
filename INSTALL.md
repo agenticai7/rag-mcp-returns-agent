@@ -70,7 +70,7 @@ A list of models means the key works. The list also shows the model names you ca
 ## 3. Download the project
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/agenticai7/rag-mcp-returns-agent.git
 cd rag-mcp-returns-agent
 ```
 
