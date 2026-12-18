@@ -9,13 +9,14 @@ A customer asks to return a toy. The agent answers the way Episode 01 describes:
 - **The LLM** checks the order against the rules and decides.
 
 ```mermaid
-flowchart LR
+flowchart TD
     U[Customer question] --> A[LangChain agent]
-    A -->|search_return_policy| R[(Chroma<br/>policy chunks)]
-    A -->|get_order_details| M[MCP Toolbox] --> D[(MySQL<br/>orders)]
-    R --> A
-    D --> A
-    A --> O[Eligible / not eligible + reason]
+    A -->|RAG: search_return_policy| R[(Chroma<br/>policy chunks)]
+    A -->|MCP: get_order_details| M[MCP Toolbox]
+    M --> D[(MySQL<br/>orders)]
+    R -->|rules| G[Gemini decides]
+    D -->|live order| G
+    G --> O[Eligible / not eligible + reason]
 ```
 
 ## Setup
